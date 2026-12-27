@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-27
+
 ### Added
 
 - `Matcher` for domains, subdomains, glob patterns and look-alikes (TLD
@@ -25,3 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   notifications, `-loop` and `-dry-run`; `ctwatch example-config`.
 - CI: vet and race-enabled tests on Linux/macOS/Windows with Go 1.22, 1.23
   and stable, golangci-lint, gofmt, fuzzing, gitleaks.
+- Release workflow publishing binaries for Linux (amd64, arm64), macOS
+  (amd64, arm64) and Windows (amd64) with `SHA256SUMS`.
+
+[Unreleased]: https://github.com/thanhan92f1/ctwatch/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/thanhan92f1/ctwatch/releases/tag/v0.1.0
