@@ -219,7 +219,7 @@ func TestEditDistance(t *testing.T) {
 		{"abc", "", 3},
 		{"example", "example", 0},
 		{"example", "exampel", 1},
-		{"example", "exmaple", 1},
+		{"example", "eaxmple", 1},
 		{"example", "examples", 1},
 		{"example", "sample", 2},
 		{"kitten", "sitting", 3},
@@ -234,11 +234,11 @@ func TestEditDistance(t *testing.T) {
 
 func TestSkeleton(t *testing.T) {
 	for in, want := range map[string]string{
-		"example":            "example",
-		"EXAMP1E":            "example",
-		"rnicrosoft":         "mlcrosoft",
-		"vvikipedia":         "wlklpedla",
-		"pay-pal":            "paypal",
+		"example":               "example",
+		"EXAMP1E":               "example",
+		"rnicrosoft":            "mlcrosoft",
+		"vvikipedia":            "wlklpedla",
+		"pay-pal":               "paypal",
 		"\u0440\u0430y\u0440al": "paypal",
 	} {
 		if got := skeleton(in); got != want {

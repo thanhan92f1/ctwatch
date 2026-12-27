@@ -16,11 +16,11 @@ func TestCertNames(t *testing.T) {
 
 func TestIssuerShort(t *testing.T) {
 	cases := map[string]string{
-		"C=US, O=Let's Encrypt, CN=R11":           "R11 (Let's Encrypt)",
-		"CN=Test Issuing CA,O=Example Test PKI":   "Test Issuing CA (Example Test PKI)",
+		"C=US, O=Let's Encrypt, CN=R11":            "R11 (Let's Encrypt)",
+		"CN=Test Issuing CA,O=Example Test PKI":    "Test Issuing CA (Example Test PKI)",
 		"C=GB, O=Example Ltd, CN=Example Ltd CA 2": "Example Ltd CA 2",
-		"O=Only Org":                              "Only Org",
-		"no structure":                            "no structure",
+		"O=Only Org":   "Only Org",
+		"no structure": "no structure",
 	}
 	for issuer, want := range cases {
 		if got := (Cert{Issuer: issuer}).IssuerShort(); got != want {
@@ -34,11 +34,13 @@ func TestNormalizeSerial(t *testing.T) {
 		"04A3B2":   "4a3b2",
 		"00:0a:ff": "aff",
 		"0000":     "0",
-		" abc ":    "abc",
 	} {
 		if got := NormalizeSerial(in); got != want {
 			t.Errorf("NormalizeSerial(%q) = %q, want %q", in, got, want)
 		}
+	}
+	if got := NormalizeSerial("  abc\t"); got != "abc" {
+		t.Errorf("surrounding whitespace not trimmed: %q", got)
 	}
 }
 
