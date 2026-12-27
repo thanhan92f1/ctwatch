@@ -23,7 +23,7 @@ reason.
 
 1. Keep changes focused; one topic per pull request.
 2. Add an entry under `## [Unreleased]` in `CHANGELOG.md`.
-3. CI (vet, tests with `-race` on Linux/macOS/Windows with Go 1.22, 1.23
+3. CI (vet, tests with `-race` on Linux/Windows with Go 1.22, 1.23
    and stable, golangci-lint, gitleaks) must pass before merging.
 
 By contributing you agree that your work is licensed under the MIT license.
